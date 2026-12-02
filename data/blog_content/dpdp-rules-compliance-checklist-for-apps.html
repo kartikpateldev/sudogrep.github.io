@@ -1,0 +1,117 @@
+          <p>India's data protection law is no longer a future problem. The Digital Personal Data Protection Rules, 2025 were notified in November 2025, and on <strong>13 November 2026</strong> the second phase began: consent managers can now apply for registration with the Data Protection Board of India through the portal at dpbi.gov.in.</p>
+
+          <p>The phase that matters most for product teams is next. From <strong>13 May 2027</strong>, the core obligations for businesses that process personal data come into force: notice and consent, security safeguards, breach reporting, data retention, children's data, and user rights.</p>
+
+          <p>If you run a mobile app, SaaS product, or website that collects personal data from people in India, that leaves roughly five months of engineering runway. This guide explains what the rules require in practical, product-level terms, and what to build first.</p>
+
+          <div class="article-callout" style="background: var(--bg-secondary); border-left: 4px solid var(--accent-purple); padding: 1rem 1.5rem; margin: 1.5rem 0;">
+            <p style="margin: 0; color: var(--text-primary);"><strong>Note:</strong> This article is an engineering-oriented overview, not legal advice. Confirm your specific obligations with qualified counsel and the official text published by MeitY.</p>
+          </div>
+
+          <h2>The DPDP Timeline at a Glance</h2>
+          <p>The Rules were deliberately phased so organisations would have time to adapt their systems:</p>
+          <ul>
+            <li><strong>13 November 2025</strong> — Rules notified. Provisions establishing the Data Protection Board of India took effect immediately.</li>
+            <li><strong>13 November 2026</strong> — Rule 4 (registration and obligations of consent managers) took effect, and the registration portal opened.</li>
+            <li><strong>13 May 2027</strong> — Obligations of data fiduciaries, notice and consent requirements, rights of data principals, security safeguards, children's data provisions, and the Board's inquiry and penalty processes take effect.</li>
+          </ul>
+
+          <p>In the Act's language, your business is a <strong>Data Fiduciary</strong> (you decide why and how personal data is processed) and your users are <strong>Data Principals</strong>. If you use vendors such as cloud hosts, analytics SDKs, or email providers to process data on your behalf, they are <strong>Data Processors</strong> — and you remain responsible for what they do with your users' data.</p>
+
+          <h2>What the Rules Require: The Engineering View</h2>
+
+          <h3>1. Clear notice and real consent</h3>
+          <p>Before collecting personal data on the basis of consent, you must give users a notice that stands on its own, is written in clear and plain language, and itemises the personal data you collect and the specific purposes for which you use it. Users must also be told how to withdraw consent and how to exercise their rights.</p>
+          <p>For product teams, that usually means:</p>
+          <ul>
+            <li>Replacing a single "I agree to the privacy policy" checkbox with a purpose-specific consent screen.</li>
+            <li>Recording what each user consented to, when, and against which version of the notice.</li>
+            <li>Making withdrawal of consent as easy as giving it — ideally from inside the app's settings.</li>
+          </ul>
+
+          <h3>2. Reasonable security safeguards</h3>
+          <p>Rule 6 spells out what "reasonable security safeguards" means rather than leaving it vague. Expect to demonstrate measures such as encryption, obfuscation or masking of data, access controls, visibility into who accessed personal data, logging and monitoring that can detect unauthorised access, and backups that support continued processing after an incident. Contracts with your data processors should require the same.</p>
+
+          <h3>3. Breach reporting within 72 hours</h3>
+          <p>Rule 7 has two separate clocks when a personal data breach occurs:</p>
+          <ul>
+            <li><strong>Affected users</strong> must be told <em>without delay</em>, in clear and plain language, through their account or registered contact details. The notice must describe the breach, its likely consequences for them, what you are doing about it, what they can do to protect themselves, and who they can contact.</li>
+            <li><strong>The Data Protection Board</strong> must receive an initial intimation without delay and a detailed report <strong>within 72 hours</strong> of you becoming aware of the breach (unless the Board allows longer), covering the circumstances, mitigation, findings about who caused it, and remedial steps.</li>
+          </ul>
+          <p>You cannot meet a 72-hour deadline if you have no way of knowing a breach happened. Logging, alerting, and an incident runbook are prerequisites, not extras.</p>
+
+          <h3>4. Data retention and erasure</h3>
+          <p>Personal data should be erased once the purpose for which it was collected is no longer being served, unless another law requires you to keep it. The Rules make this concrete for large platforms: e-commerce entities with at least two crore registered users in India, online gaming intermediaries with at least fifty lakh, and large social media intermediaries must erase data of users who have been inactive for three years.</p>
+          <p>Before erasure, Rule 8 requires notifying the user <strong>at least 48 hours in advance</strong>, so that they can log in or otherwise re-engage if they want to keep their account. Separately, personal data, traffic data, and processing logs must be retained for at least one year for specified purposes such as investigating breaches.</p>
+          <p>Even if your product is below those thresholds, it is worth building an automated retention policy now. Inactive-account cleanup is far easier to design in than to retrofit.</p>
+
+          <h3>5. Children's data</h3>
+          <p>If your app may be used by anyone under 18, you need <strong>verifiable consent from a parent or guardian</strong> before processing their personal data. That affects onboarding flows, age gating, and any behavioural tracking or targeted advertising directed at children. Schools, health services, and certain safety-related uses have specific exemptions in the Rules.</p>
+
+          <h3>6. User rights and grievance handling</h3>
+          <p>Users can ask to access a summary of their data, correct or update it, erase it, and nominate someone to exercise these rights on their behalf. You must publish how to make such requests and respond within the period specified in the Rules — <strong>no later than 90 days</strong>. You also need to publish the business contact details of a person who can answer questions about your processing of personal data.</p>
+
+          <h2>Where Consent Managers Fit</h2>
+          <p>Consent managers are registered, India-incorporated entities that provide users with a single platform to give, review, manage, and withdraw consent across multiple businesses. Their registration framework is what went live on 13 November 2026; to register, an applicant must meet conditions including a minimum net worth of ₹2 crore.</p>
+          <p>For most app and SaaS teams, the practical takeaway is simple: you are not required to become a consent manager. But your consent records should be structured and exportable enough that you could integrate with one if your users begin to rely on them.</p>
+
+          <h2>A Practical Checklist Before May 2027</h2>
+          <ol>
+            <li><strong>Map your data.</strong> List every field of personal data you collect, where it is stored, which SDKs and vendors receive it, and why.</li>
+            <li><strong>Audit third-party SDKs.</strong> Analytics, crash reporting, ads, and attribution libraries often collect more than you realise. Remove what you do not need.</li>
+            <li><strong>Rewrite your notice.</strong> Itemise data and purposes in plain language. Make it available in the languages your users actually use.</li>
+            <li><strong>Build consent records.</strong> Store consent per user, per purpose, with timestamps and notice versions, and support withdrawal.</li>
+            <li><strong>Ship self-service rights.</strong> Export, correction, and account deletion from inside the product reduce support load and prove compliance.</li>
+            <li><strong>Add retention jobs.</strong> Define retention per data category, automate deletion, and implement the 48-hour advance notice where it applies.</li>
+            <li><strong>Prepare for incidents.</strong> Centralise logs, set up alerts for unusual access, and write a breach runbook that fits the 72-hour reporting window.</li>
+            <li><strong>Update vendor contracts.</strong> Ensure processors are bound to equivalent safeguards and to notify you promptly of incidents.</li>
+            <li><strong>Review children's flows.</strong> If minors can sign up, design verifiable parental consent before launch, not after.</li>
+          </ol>
+
+          <h2>Why This Is a Product Opportunity, Not Just a Legal Cost</h2>
+          <p>Privacy-respecting products tend to be simpler products: fewer unnecessary data fields, fewer SDKs, smaller attack surfaces, and clearer user journeys. Processing data on the device rather than on a server — as our <a href="/tools/">browser-based tools</a> do — removes entire categories of risk, because data you never collect cannot be breached.</p>
+          <p>Teams that treat the DPDP Rules as a design constraint, rather than a checkbox at the end, will ship products that users trust more. Penalties under the Act can reach ₹250 crore for failing to take reasonable security safeguards, but the stronger incentive is the trust you earn by getting this right.</p>
+
+          <section class="article-faq">
+            <h2>Frequently Asked Questions</h2>
+
+            <div class="article-faq-item">
+              <div class="article-faq-q">When do the DPDP Rules apply to my app?</div>
+              <div class="article-faq-a">The main obligations for businesses — notice, consent, security safeguards, breach reporting, retention, children's data, and user rights — come into force on 13 May 2027. The consent manager framework took effect on 13 November 2026.</div>
+            </div>
+
+            <div class="article-faq-item">
+              <div class="article-faq-q">Do small startups have to comply?</div>
+              <div class="article-faq-a">The Act applies to digital personal data processed in India and to processing outside India connected to offering goods or services to people in India. Some provisions apply only to large platforms or to Significant Data Fiduciaries, but the core obligations apply broadly. Check with counsel whether any exemption covers you.</div>
+            </div>
+
+            <div class="article-faq-item">
+              <div class="article-faq-q">How quickly must a data breach be reported?</div>
+              <div class="article-faq-a">Affected users and the Data Protection Board must be informed without delay, and a detailed report must reach the Board within 72 hours of becoming aware of the breach, unless the Board allows a longer period.</div>
+            </div>
+
+            <div class="article-faq-item">
+              <div class="article-faq-q">Do I need to register as a consent manager?</div>
+              <div class="article-faq-a">No. Consent managers are a specific class of registered intermediaries that help users manage consent across businesses. Ordinary apps and websites collect consent directly and are not required to register as consent managers.</div>
+            </div>
+          </section>
+
+          <section class="article-sources" style="margin-top: 2.5rem;">
+            <h2>Sources</h2>
+            <ul>
+              <li>Ministry of Electronics and Information Technology — Digital Personal Data Protection Rules, 2025 (notified 13 November 2025)</li>
+              <li>Digital Personal Data Protection Act, 2023 — Schedule of penalties</li>
+              <li><a href="https://inc42.com/buzz/dpdp-act-implementation-meity-opens-consent-manager-registration-portal/" rel="noopener" target="_blank">Inc42 — MeitY opens consent manager registration portal (14 November 2026)</a></li>
+              <li><a href="https://www.barandbench.com/view-point/meity-notifies-final-digital-personal-data-protection-rules-2025" rel="noopener" target="_blank">Bar &amp; Bench — MeitY notifies final DPDP Rules 2025</a></li>
+            </ul>
+          </section>
+
+          <!-- RELATED TOOLS AND GUIDES -->
+          <section class="related-resources" style="margin-top: 2.5rem; padding-top: 1.5rem; border-top: 1px solid var(--border-color);">
+            <h3>Related Services & Insights</h3>
+            <ul>
+                <li><a href="/services/mobile-app-development/">Mobile App Development</a> — Privacy-first Android and iOS apps engineered by SudoGrep.</li>
+                <li><a href="/insights/browser-based-tools-private-no-upload/">Why Browser-Based Tools Are More Private</a> — How on-device processing reduces data risk.</li>
+                <li><a href="/contact/">Talk to SudoGrep</a> — Plan a privacy review of your app or product.</li>
+            </ul>
+          </section>

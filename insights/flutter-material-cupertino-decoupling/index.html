@@ -1,0 +1,394 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Flutter Material & Cupertino Decoupling: How to Migrate</title>
+  <meta name="description" content="Flutter's Material and Cupertino libraries now live in the material_ui and cupertino_ui packages. What changed, why, and how to migrate with dart fix.">
+  
+  <!-- Canonical & Styling -->
+  <link rel="canonical" href="https://sudogrep.in/insights/flutter-material-cupertino-decoupling/">
+  <link rel="stylesheet" href="/css/global.css">
+  <link rel="stylesheet" href="/css/navigation.css">
+  <link rel="stylesheet" href="/css/components.css">
+  <link rel="stylesheet" href="/css/guides.css">
+  
+  <!-- Fonts Preconnect -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <!-- Favicon / Meta Theme -->
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" sizes="48x48" href="/favicon-48x48.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+  <link rel="manifest" href="/site.webmanifest">
+  <meta name="color-scheme" content="dark">
+  <meta name="theme-color" content="#0B0F17">
+
+  
+  <!-- Open Graph / Facebook -->
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://sudogrep.in/insights/flutter-material-cupertino-decoupling/">
+  <meta property="og:title" content="Flutter Material & Cupertino Decoupling: How to Migrate">
+  <meta property="og:description" content="Flutter's Material and Cupertino libraries now live in the material_ui and cupertino_ui packages. What changed, why, and how to migrate with dart fix.">
+  <meta property="og:image" content="https://sudogrep.in/assets/logo_square.png">
+  
+  <!-- Structured Data (JSON-LD) -->
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BlogPosting",
+      "@id": "https://sudogrep.in/insights/flutter-material-cupertino-decoupling/#post",
+      "headline": "Flutter Material and Cupertino Decoupling: What Changed and How to Migrate Your App",
+      "description": "Flutter's Material and Cupertino libraries now live in the material_ui and cupertino_ui packages. What changed, why, and how to migrate with dart fix.",
+      "datePublished": "2026-12-02T12:00:00+05:30",
+      "dateModified": "2026-12-02T12:00:00+05:30",
+      "author": {
+        "@type": "Organization",
+        "name": "SudoGrep",
+        "url": "https://sudogrep.in"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "SudoGrep",
+        "logo": {
+          "@type": "ImageObject",
+          "url": "https://sudogrep.in/assets/logo_square.png"
+        }
+      },
+      "mainEntityOfPage": "https://sudogrep.in/insights/flutter-material-cupertino-decoupling/"
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://sudogrep.in/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Insights",
+          "item": "https://sudogrep.in/insights/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Flutter Material and Cupertino Decoupling: What Changed and How to Migrate Your App",
+          "item": "https://sudogrep.in/insights/flutter-material-cupertino-decoupling/"
+        }
+      ]
+    }
+  ]
+}
+  </script>
+</head>
+<body>
+
+  <!-- HEADER -->
+  <header class="header" id="mainHeader">
+    <div class="container">
+      <a href="/" class="logo">
+        <img src="/assets/logo-64.webp" alt="SudoGrep Logo" class="logo-image" width="32" height="32">
+        <span>SudoGrep</span>
+      </a>
+
+      <nav class="nav" id="mainNav" aria-label="Main navigation">
+        <a href="/" class="nav-link">Home</a>
+        <a href="/#work" class="nav-link">Work</a>
+        <a href="/services/" class="nav-link">Services</a>
+        <div class="nav-dropdown" data-nav-dropdown>
+          <a href="/apps/" class="nav-link">Products</a>
+          <button
+            class="nav-dropdown-toggle"
+            type="button"
+            aria-expanded="false"
+            aria-controls="productsSubmenu"
+            aria-label="Toggle Products menu"
+          >
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <polyline points="6 9 12 15 18 9"></polyline>
+            </svg>
+          </button>
+          <div class="nav-dropdown-menu" id="productsSubmenu">
+            <a href="/apps/" class="nav-dropdown-item">
+              <span class="nav-dropdown-title">Apps Directory</span>
+              <span class="nav-dropdown-desc">Independent mobile apps by SudoGrep</span>
+            </a>
+            <a href="/tools/" class="nav-dropdown-item">
+              <span class="nav-dropdown-title">Free Tools</span>
+              <span class="nav-dropdown-desc">Browser-based image compression &amp; converters</span>
+            </a>
+          </div>
+        </div>
+        <a href="/insights/" class="nav-link active">Insights</a>
+        <a href="/about/" class="nav-link">About</a>
+      </nav>
+
+      <div class="header-actions">
+        <a href="/contact/" class="btn btn-accent btn-cta-header">Start a Project</a>
+        <button class="mobile-menu-btn" id="mobileMenuBtn" type="button" aria-label="Open navigation menu" aria-expanded="false" aria-controls="mobileNavDrawer">
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <dialog class="nav-drawer" id="mobileNavDrawer" aria-label="Mobile navigation">
+    <div class="nav-drawer-panel">
+      <div class="nav-drawer-header">
+        <a href="/" class="logo">
+          <img src="/assets/logo-64.webp" alt="SudoGrep Logo" class="logo-image" width="28" height="28">
+          <span>SudoGrep</span>
+        </a>
+        <button class="nav-drawer-close" id="mobileNavCloseBtn" type="button" aria-label="Close navigation menu" autofocus>
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+      <nav class="nav-drawer-links" aria-label="Mobile menu links">
+        <a href="/" class="nav-drawer-link">Home</a>
+        <a href="/#work" class="nav-drawer-link">Work</a>
+        <a href="/services/" class="nav-drawer-link">Services</a>
+        <div class="nav-drawer-group">
+          <a href="/apps/" class="nav-drawer-link">Products</a>
+          <div class="nav-drawer-sublinks">
+            <a href="/apps/" class="nav-drawer-sublink">Apps Directory</a>
+            <a href="/tools/" class="nav-drawer-sublink">Free Tools</a>
+          </div>
+        </div>
+        <a href="/insights/" class="nav-drawer-link active">Insights</a>
+        <a href="/about/" class="nav-drawer-link">About</a>
+      </nav>
+      <div class="nav-drawer-footer">
+        <a href="/contact/" class="btn btn-accent nav-drawer-cta">Start a Project</a>
+      </div>
+    </div>
+  </dialog>
+
+
+  <main>
+    
+    <article class="article-page-wrapper">
+      <div class="container article-container">
+        
+        <!-- Breadcrumb -->
+        <nav class="breadcrumb" aria-label="Breadcrumb">
+          <a href="/">Home</a>
+          <span class="breadcrumb-separator">/</span>
+          <a href="/insights/">Insights</a>
+          <span class="breadcrumb-separator">/</span>
+          <span aria-current="page">Flutter Material and Cupertino Decoupling: What Changed and How to Migrate Your App</span>
+        </nav>
+        
+        <header class="article-header">
+          <div class="article-meta">
+            <span class="article-category">Flutter</span>
+            <span class="breadcrumb-separator">•</span>
+            <span>5 min read</span>
+            <span class="breadcrumb-separator">•</span>
+            <span>Updated 2026-12-02</span>
+          </div>
+          <h1 class="article-title">Flutter Material and Cupertino Decoupling: What Changed and How to Migrate Your App</h1>
+          <p class="article-intro">Flutter's Material and Cupertino libraries now live in the material_ui and cupertino_ui packages. What changed, why, and how to migrate with dart fix.</p>
+        </header>
+
+        <section class="article-content">
+                    <p>One of the most significant structural changes in Flutter's history is now available to every developer. Flutter's Material and Cupertino design libraries — the widgets behind almost every Flutter app — have moved out of the Flutter SDK and into standalone packages on pub.dev: <code>material_ui</code> and <code>cupertino_ui</code>.</p>
+
+          <p>The Flutter team announced on 9 September 2026 that the decoupled packages are live at version <strong>1.0.0</strong>, matching the state of each library inside the framework. The in-framework libraries are frozen and will eventually be deprecated and removed. Here is what changed, why it matters, and how to migrate your app.</p>
+
+          <h2>What Changed?</h2>
+          <p>Until now, <code>import 'package:flutter/material.dart';</code> and <code>import 'package:flutter/cupertino.dart';</code> pulled the design libraries straight from the Flutter SDK. Their code shipped with — and only updated with — Flutter itself.</p>
+          <ul>
+            <li>Contributions to the Material and Cupertino libraries inside the framework are <strong>frozen</strong>.</li>
+            <li>The libraries now live as <strong><code>material_ui</code></strong> and <strong><code>cupertino_ui</code></strong> on pub.dev, open for contributions since 13 August 2026.</li>
+            <li>At a future date, the framework copies will be <strong>deprecated and eventually removed</strong>. No removal date has been announced yet.</li>
+          </ul>
+
+          <h2>Why Flutter Decoupled Material and Cupertino</h2>
+          <h3>1. Upgrading Flutter no longer forces UI changes</h3>
+          <p>Previously, upgrading Flutter to get a security patch or performance fix also pulled in visual changes to Material and Cupertino widgets. Teams with carefully tested UIs often delayed upgrades to avoid unexpected design shifts. With separate packages, you can update the engine and framework while pinning your design library version — or vice versa.</p>
+
+          <h3>2. Faster fixes for design bugs</h3>
+          <p>Stable Flutter releases arrive roughly every three months. Standalone packages can ship on their own, much faster schedule, so a visual bug in a Material widget no longer has to wait for the next SDK release.</p>
+
+          <h3>3. A healthier foundation for every design system</h3>
+          <p>Building Material and Cupertino on top of the core <code>widgets</code> library exposed gaps in that foundation. Separating them pushes the Flutter team to fill those gaps — which benefits anyone building a custom design system, not just Material users.</p>
+
+          <h2>How to Migrate Your Flutter App</h2>
+          <p>The Flutter team expects migration to be a drop-in change for most apps, using the <code>dart fix</code> tool.</p>
+          <ol>
+            <li><strong>Upgrade to a current stable Flutter release</strong> and commit your work so you can review the diff.</li>
+            <li><strong>Run <code>dart fix --apply</code></strong> in your project. The fix adds <code>material_ui</code> and/or <code>cupertino_ui</code> to your <code>pubspec.yaml</code> at version 1.0.0 and rewrites your imports to the new packages.</li>
+            <li><strong>Review the changes.</strong> Confirm the dependencies were added and that your imports now reference the standalone packages instead of <code>package:flutter/material.dart</code> and <code>package:flutter/cupertino.dart</code>.</li>
+            <li><strong>Run your test suite and golden tests.</strong> Because 1.0.0 matches the framework's state, you should see no visual changes — goldens are the fastest way to prove it.</li>
+            <li><strong>Check your dependencies.</strong> Plugins and packages you depend on will migrate on their own schedules. Keep them up to date and report problems to their maintainers.</li>
+          </ol>
+          <p>If <code>dart fix</code> does not handle your case, the official migration guide on docs.flutter.dev covers the details, and issues can be filed on the Flutter GitHub repository.</p>
+
+          <h2>What This Means for Teams Building with Flutter</h2>
+          <p>For product teams, the decoupling has practical upsides:</p>
+          <ul>
+            <li><strong>Safer upgrades.</strong> Security and performance fixes can be adopted quickly without an accompanying design review.</li>
+            <li><strong>Pinned design versions.</strong> Large apps can lock their UI library version across a release cycle and update deliberately.</li>
+            <li><strong>Custom design systems are first-class.</strong> Material becomes one option among many, rather than a privileged part of the SDK. Brands that want a distinctive look can build directly on the core widgets layer.</li>
+          </ul>
+          <p>The main cost is a little more dependency management: <code>material_ui</code> and <code>cupertino_ui</code> versions now appear in your <code>pubspec.yaml</code> and should be part of your regular update routine.</p>
+
+          <h2>Should You Migrate Now?</h2>
+          <p>For actively maintained apps, yes — migrate on your next routine Flutter upgrade. The change is designed to be mechanical, 1.0.0 matches the framework's behaviour, and every future fix to Material and Cupertino will land in the standalone packages, not in the frozen framework copies. Migrating early means you are never stuck waiting on a deprecation deadline.</p>
+
+          <section class="article-faq">
+            <h2>Frequently Asked Questions</h2>
+
+            <div class="article-faq-item">
+              <div class="article-faq-q">What are material_ui and cupertino_ui?</div>
+              <div class="article-faq-a">They are the standalone pub.dev packages that now contain Flutter's Material and Cupertino design libraries, previously shipped inside the Flutter SDK.</div>
+            </div>
+
+            <div class="article-faq-item">
+              <div class="article-faq-q">Will my Flutter app break if I do not migrate?</div>
+              <div class="article-faq-a">Not immediately. The framework copies are frozen but still present. They are planned for deprecation and eventual removal, so migrating during a routine upgrade is the safest approach.</div>
+            </div>
+
+            <div class="article-faq-item">
+              <div class="article-faq-q">How do I migrate?</div>
+              <div class="article-faq-a">Run dart fix --apply in your project. It adds the new packages to pubspec.yaml at version 1.0.0 and updates your imports. Then run your tests and review the diff.</div>
+            </div>
+
+            <div class="article-faq-item">
+              <div class="article-faq-q">Will my app look different after migrating?</div>
+              <div class="article-faq-a">It should not. Version 1.0.0 of each package matches the state of the library inside the framework. Visual changes will only arrive when you choose to upgrade the packages.</div>
+            </div>
+          </section>
+
+          <section class="article-sources" style="margin-top: 2.5rem;">
+            <h2>Sources</h2>
+            <ul>
+              <li><a href="https://flutter.dev/blog/decoupling-material-cupertino" rel="noopener" target="_blank">Flutter Blog — Material and Cupertino decoupling are here (9 September 2026)</a></li>
+              <li><a href="https://docs.flutter.dev/release/breaking-changes/material-ui-and-cupertino-ui" rel="noopener" target="_blank">Flutter Docs — Migrate to standalone material_ui and cupertino_ui packages</a></li>
+            </ul>
+          </section>
+
+          <!-- RELATED TOOLS AND GUIDES -->
+          <section class="related-resources" style="margin-top: 2.5rem; padding-top: 1.5rem; border-top: 1px solid var(--border-color);">
+            <h3>Related Services & Insights</h3>
+            <ul>
+                <li><a href="/services/flutter-development/">Flutter App Development Services</a> — Cross-platform apps built and maintained by SudoGrep.</li>
+                <li><a href="/insights/flutter-app-development-trends-2026/">Flutter App Development Trends in 2026</a> — The bigger picture for Flutter teams.</li>
+                <li><a href="/insights/android-developer-verification-2027/">Android Developer Verification</a> — What Android developers must do before 2027.</li>
+            </ul>
+          </section>
+
+        </section>
+
+        <footer class="article-footer">
+          <div class="article-tags">
+            <span class="article-tag">Flutter</span>
+            <span class="article-tag">SudoGrep Insights</span>
+          </div>
+          <div style="font-size: 0.9rem; color: var(--text-muted);">
+            Written by <strong>SudoGrep</strong>
+          </div>
+        </footer>
+        
+      </div>
+    </article>
+
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-content">
+        <div class="footer-brand">
+          <a href="/" class="logo">
+            <img src="/assets/logo-64.webp" alt="SudoGrep Logo" class="logo-image" width="32" height="32">
+            <span>SudoGrep</span>
+          </a>
+          <p class="footer-tagline"><strong>Build Better. Ship Faster. Scale Smarter.</strong> Independent technology &amp; product studio building mobile apps, web platforms, and AI systems.</p>
+          <div class="footer-social-links" style="display: flex; flex-wrap: wrap; gap: 1rem; margin-top: 0.75rem; align-items: center;">
+            <a href="https://www.reddit.com/user/SudoGrep_27/" target="_blank" rel="noopener" class="footer-social-link" style="color: var(--text-secondary); text-decoration: none; font-size: 0.9rem; display: inline-flex; align-items: center; gap: 0.25rem;" aria-label="Reddit Profile">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm3.33 13.67c-.42.42-1.07.42-1.48 0L12 13.81l-1.85 1.85c-.41.41-1.07.41-1.48 0-.41-.41-.41-1.07 0-1.48l1.85-1.85-1.85-1.85c-.41-.41-.41-1.07 0-1.48.41-.41 1.07-.41 1.48 0L12 11.16l1.85-1.85c.41-.41 1.07-.41 1.48 0 .41.41.41 1.07 0 1.48L13.48 12l1.85 1.85c.42.41.42 1.07 0 1.48z"/></svg>
+              <span>Reddit</span>
+            </a>
+            <a href="https://wa.me/917977440556?text=Hi%20SudoGrep%2C%20I%27d%20like%20to%20discuss%20a%20software%20project." target="_blank" rel="noopener" class="footer-social-link" style="color: var(--text-secondary); text-decoration: none; font-size: 0.9rem; display: inline-flex; align-items: center; gap: 0.25rem;" aria-label="WhatsApp Chat">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+              <span>WhatsApp</span>
+            </a>
+            <a href="mailto:support@sudogrep.in" class="footer-social-link" style="color: var(--text-secondary); text-decoration: none; font-size: 0.9rem; display: inline-flex; align-items: center; gap: 0.25rem;" aria-label="Email Support">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path><polyline points="22,6 12,13 2,6"></polyline></svg>
+              <span>support@sudogrep.in</span>
+            </a>
+            <a href="https://play.google.com/store/apps/dev?id=7135905913091619860" target="_blank" rel="noopener" class="footer-social-link" style="color: var(--text-secondary); text-decoration: none; font-size: 0.9rem; display: inline-flex; align-items: center; gap: 0.25rem;" aria-label="SudoGrep Google Play Developer Profile">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3,20.5V3.5C3,2.91 3.34,2.39 3.84,2.15L13.69,12L3.84,21.85C3.34,21.6 3,21.09 3,20.5M16.81,15.12L6.05,21.34L14.54,12.85L16.81,15.12M20.16,10.81C20.5,11.08 20.75,11.5 20.75,12C20.75,12.5 20.53,12.9 20.18,13.18L17.89,14.5L15.39,12L17.89,9.5L20.16,10.81M6.05,2.66L16.81,8.88L14.54,11.15L6.05,2.66Z"/></svg>
+              <span>Google Play</span>
+            </a>
+          </div>
+        </div>
+
+        <div class="footer-column">
+          <h4>Studio</h4>
+          <ul>
+            <li><a href="/">Home</a></li>
+            <li><a href="/#work">Work</a></li>
+            <li><a href="/about/">About SudoGrep</a></li>
+            <li><a href="/contact/">Start a Project</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-column">
+          <h4>Services</h4>
+          <ul>
+            <li><a href="/services/mobile-app-development/">Mobile App Development</a></li>
+            <li><a href="/services/">Web Application Development</a></li>
+            <li><a href="/services/ai-development/">AI Development &amp; RAG</a></li>
+            <li><a href="/ai-solutions/">AI Solutions</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-column">
+          <h4>Products &amp; Research</h4>
+          <ul>
+            <li><a href="/apps/">Mobile Apps</a></li>
+            <li><a href="/tools/">Free Tools</a></li>
+            <li><a href="/insights/">Insights</a></li>
+            <li><a href="/guides/">Technical Guides</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <p>&copy; 2026 SudoGrep. All rights reserved.</p>
+        <div class="footer-bottom-links">
+          <a href="/privacy-policy.html">Privacy Policy</a>
+          <a href="/terms/">Terms &amp; Conditions</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+
+  <!-- Floating WhatsApp Button -->
+  <a href="https://wa.me/917977440556?text=Hi%20SudoGrep%2C%20I%27d%20like%20to%20discuss%20a%20software%20project." class="whatsapp-float" target="_blank" rel="noopener" aria-label="Chat on WhatsApp">
+    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/>
+    </svg>
+  </a>
+
+
+  <script src="/js/global.js"></script>
+</body>
+</html>

@@ -1,0 +1,86 @@
+          <p>One of the most significant structural changes in Flutter's history is now available to every developer. Flutter's Material and Cupertino design libraries — the widgets behind almost every Flutter app — have moved out of the Flutter SDK and into standalone packages on pub.dev: <code>material_ui</code> and <code>cupertino_ui</code>.</p>
+
+          <p>The Flutter team announced on 9 September 2026 that the decoupled packages are live at version <strong>1.0.0</strong>, matching the state of each library inside the framework. The in-framework libraries are frozen and will eventually be deprecated and removed. Here is what changed, why it matters, and how to migrate your app.</p>
+
+          <h2>What Changed?</h2>
+          <p>Until now, <code>import 'package:flutter/material.dart';</code> and <code>import 'package:flutter/cupertino.dart';</code> pulled the design libraries straight from the Flutter SDK. Their code shipped with — and only updated with — Flutter itself.</p>
+          <ul>
+            <li>Contributions to the Material and Cupertino libraries inside the framework are <strong>frozen</strong>.</li>
+            <li>The libraries now live as <strong><code>material_ui</code></strong> and <strong><code>cupertino_ui</code></strong> on pub.dev, open for contributions since 13 August 2026.</li>
+            <li>At a future date, the framework copies will be <strong>deprecated and eventually removed</strong>. No removal date has been announced yet.</li>
+          </ul>
+
+          <h2>Why Flutter Decoupled Material and Cupertino</h2>
+          <h3>1. Upgrading Flutter no longer forces UI changes</h3>
+          <p>Previously, upgrading Flutter to get a security patch or performance fix also pulled in visual changes to Material and Cupertino widgets. Teams with carefully tested UIs often delayed upgrades to avoid unexpected design shifts. With separate packages, you can update the engine and framework while pinning your design library version — or vice versa.</p>
+
+          <h3>2. Faster fixes for design bugs</h3>
+          <p>Stable Flutter releases arrive roughly every three months. Standalone packages can ship on their own, much faster schedule, so a visual bug in a Material widget no longer has to wait for the next SDK release.</p>
+
+          <h3>3. A healthier foundation for every design system</h3>
+          <p>Building Material and Cupertino on top of the core <code>widgets</code> library exposed gaps in that foundation. Separating them pushes the Flutter team to fill those gaps — which benefits anyone building a custom design system, not just Material users.</p>
+
+          <h2>How to Migrate Your Flutter App</h2>
+          <p>The Flutter team expects migration to be a drop-in change for most apps, using the <code>dart fix</code> tool.</p>
+          <ol>
+            <li><strong>Upgrade to a current stable Flutter release</strong> and commit your work so you can review the diff.</li>
+            <li><strong>Run <code>dart fix --apply</code></strong> in your project. The fix adds <code>material_ui</code> and/or <code>cupertino_ui</code> to your <code>pubspec.yaml</code> at version 1.0.0 and rewrites your imports to the new packages.</li>
+            <li><strong>Review the changes.</strong> Confirm the dependencies were added and that your imports now reference the standalone packages instead of <code>package:flutter/material.dart</code> and <code>package:flutter/cupertino.dart</code>.</li>
+            <li><strong>Run your test suite and golden tests.</strong> Because 1.0.0 matches the framework's state, you should see no visual changes — goldens are the fastest way to prove it.</li>
+            <li><strong>Check your dependencies.</strong> Plugins and packages you depend on will migrate on their own schedules. Keep them up to date and report problems to their maintainers.</li>
+          </ol>
+          <p>If <code>dart fix</code> does not handle your case, the official migration guide on docs.flutter.dev covers the details, and issues can be filed on the Flutter GitHub repository.</p>
+
+          <h2>What This Means for Teams Building with Flutter</h2>
+          <p>For product teams, the decoupling has practical upsides:</p>
+          <ul>
+            <li><strong>Safer upgrades.</strong> Security and performance fixes can be adopted quickly without an accompanying design review.</li>
+            <li><strong>Pinned design versions.</strong> Large apps can lock their UI library version across a release cycle and update deliberately.</li>
+            <li><strong>Custom design systems are first-class.</strong> Material becomes one option among many, rather than a privileged part of the SDK. Brands that want a distinctive look can build directly on the core widgets layer.</li>
+          </ul>
+          <p>The main cost is a little more dependency management: <code>material_ui</code> and <code>cupertino_ui</code> versions now appear in your <code>pubspec.yaml</code> and should be part of your regular update routine.</p>
+
+          <h2>Should You Migrate Now?</h2>
+          <p>For actively maintained apps, yes — migrate on your next routine Flutter upgrade. The change is designed to be mechanical, 1.0.0 matches the framework's behaviour, and every future fix to Material and Cupertino will land in the standalone packages, not in the frozen framework copies. Migrating early means you are never stuck waiting on a deprecation deadline.</p>
+
+          <section class="article-faq">
+            <h2>Frequently Asked Questions</h2>
+
+            <div class="article-faq-item">
+              <div class="article-faq-q">What are material_ui and cupertino_ui?</div>
+              <div class="article-faq-a">They are the standalone pub.dev packages that now contain Flutter's Material and Cupertino design libraries, previously shipped inside the Flutter SDK.</div>
+            </div>
+
+            <div class="article-faq-item">
+              <div class="article-faq-q">Will my Flutter app break if I do not migrate?</div>
+              <div class="article-faq-a">Not immediately. The framework copies are frozen but still present. They are planned for deprecation and eventual removal, so migrating during a routine upgrade is the safest approach.</div>
+            </div>
+
+            <div class="article-faq-item">
+              <div class="article-faq-q">How do I migrate?</div>
+              <div class="article-faq-a">Run dart fix --apply in your project. It adds the new packages to pubspec.yaml at version 1.0.0 and updates your imports. Then run your tests and review the diff.</div>
+            </div>
+
+            <div class="article-faq-item">
+              <div class="article-faq-q">Will my app look different after migrating?</div>
+              <div class="article-faq-a">It should not. Version 1.0.0 of each package matches the state of the library inside the framework. Visual changes will only arrive when you choose to upgrade the packages.</div>
+            </div>
+          </section>
+
+          <section class="article-sources" style="margin-top: 2.5rem;">
+            <h2>Sources</h2>
+            <ul>
+              <li><a href="https://flutter.dev/blog/decoupling-material-cupertino" rel="noopener" target="_blank">Flutter Blog — Material and Cupertino decoupling are here (9 September 2026)</a></li>
+              <li><a href="https://docs.flutter.dev/release/breaking-changes/material-ui-and-cupertino-ui" rel="noopener" target="_blank">Flutter Docs — Migrate to standalone material_ui and cupertino_ui packages</a></li>
+            </ul>
+          </section>
+
+          <!-- RELATED TOOLS AND GUIDES -->
+          <section class="related-resources" style="margin-top: 2.5rem; padding-top: 1.5rem; border-top: 1px solid var(--border-color);">
+            <h3>Related Services & Insights</h3>
+            <ul>
+                <li><a href="/services/flutter-development/">Flutter App Development Services</a> — Cross-platform apps built and maintained by SudoGrep.</li>
+                <li><a href="/insights/flutter-app-development-trends-2026/">Flutter App Development Trends in 2026</a> — The bigger picture for Flutter teams.</li>
+                <li><a href="/insights/android-developer-verification-2027/">Android Developer Verification</a> — What Android developers must do before 2027.</li>
+            </ul>
+          </section>

@@ -1079,5 +1079,78 @@
     ],
     "related_guides": [],
     "cannibalization_with": []
+  },
+  {
+    "url": "/insights/dpdp-rules-compliance-checklist-for-apps/",
+    "page_type": "editorial",
+    "primary_intent": "understand what india's dpdp rules require from apps and saas products before may 2027",
+    "primary_topic": "DPDP Act Compliance for Apps",
+    "primary_keyword": "dpdp rules compliance checklist",
+    "secondary_keywords": [
+      "dpdp act for apps",
+      "dpdp rules 2025 deadline",
+      "dpdp consent manager registration",
+      "dpdp 72 hour breach reporting"
+    ],
+    "search_variations": [],
+    "target_entities": [],
+    "content_requirements": [
+      "cite primary sources",
+      "clear structure",
+      "actionable checklist"
+    ],
+    "related_tools": [
+      "/tools/"
+    ],
+    "related_guides": [],
+    "cannibalization_with": []
+  },
+  {
+    "url": "/insights/android-developer-verification-2027/",
+    "page_type": "editorial",
+    "primary_intent": "understand android developer verification requirements and prepare apps for the 2027 global rollout",
+    "primary_topic": "Android Developer Verification",
+    "primary_keyword": "android developer verification",
+    "secondary_keywords": [
+      "android developer console",
+      "android sideloading verification 2027",
+      "register package name signing key"
+    ],
+    "search_variations": [],
+    "target_entities": [],
+    "content_requirements": [
+      "cite primary sources",
+      "clear structure",
+      "actionable checklist"
+    ],
+    "related_tools": [
+      "/tools/"
+    ],
+    "related_guides": [],
+    "cannibalization_with": []
+  },
+  {
+    "url": "/insights/flutter-material-cupertino-decoupling/",
+    "page_type": "editorial",
+    "primary_intent": "learn what flutter's material and cupertino decoupling means and how to migrate an app",
+    "primary_topic": "Flutter Material and Cupertino Decoupling",
+    "primary_keyword": "flutter material cupertino decoupling",
+    "secondary_keywords": [
+      "material_ui package",
+      "cupertino_ui flutter",
+      "migrate flutter material_ui"
+    ],
+    "search_variations": [],
+    "target_entities": [],
+    "content_requirements": [
+      "cite primary sources",
+      "clear structure",
+      "actionable checklist"
+    ],
+    "related_tools": [
+      "/tools/"
+    ],
+    "related_guides": [],
+    "cannibalization_with": []
   }
 ]

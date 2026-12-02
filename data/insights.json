@@ -23,7 +23,7 @@
   },
   {
     "slug": "ai-agents-2026",
-    "title": "AI Agents in 2026: How They Work and What They Can Do | SudoGrep",
+    "title": "AI Agents in 2026: How They Work & What They Do | SudoGrep",
     "description": "AI agents are moving beyond chatbots. Learn how AI agents use tools, automate tasks, work with software, and what developers should know in 2026.",
     "h1": "AI Agents in 2026: From Chatbots to AI That Actually Gets Things Done",
     "category": "AI",
@@ -56,7 +56,7 @@
   },
   {
     "slug": "best-free-image-compression-tools",
-    "title": "Best Free Image Compression Tools (Offline & Online) | SudoGrep",
+    "title": "Best Free Image Compression Tools (Offline & Online)",
     "description": "Compare the best free image compression tools. Find privacy-first client-side compressors, traditional cloud optimizers, and dev command-line tools.",
     "h1": "Best Free Image Compression Tools",
     "category": "Web Development",
@@ -67,7 +67,7 @@
   },
   {
     "slug": "how-to-compress-image-to-100kb",
-    "title": "How to Compress an Image to 100KB — Step-by-Step Guide | SudoGrep",
+    "title": "How to Compress an Image to 100KB (Step-by-Step) | SudoGrep",
     "description": "Learn how to compress images to 100KB while maintaining legibility. Practical guide for scanned marksheets, ID cards, and certificate documents.",
     "h1": "How to Compress an Image to 100KB",
     "category": "Performance",
@@ -78,7 +78,7 @@
   },
   {
     "slug": "how-to-compress-image-to-20kb",
-    "title": "How to Compress an Image to 20KB — Step-by-Step Guide | SudoGrep",
+    "title": "How to Compress an Image to 20KB (Step-by-Step) | SudoGrep",
     "description": "Learn how to compress images to 20KB or less for strict portal upload requirements. Step-by-step guide for digital signatures and small thumbnails.",
     "h1": "How to Compress an Image to 20KB",
     "category": "Performance",
@@ -100,7 +100,7 @@
   },
   {
     "slug": "how-to-convert-multiple-images-to-pdf",
-    "title": "How to Convert Multiple Images to PDF — Complete Guide | SudoGrep",
+    "title": "How to Convert Multiple Images to One PDF | SudoGrep",
     "description": "Learn how to combine multiple photos and images into a single PDF document online. Covers page ordering, page sizes, orientation, and mixing formats.",
     "h1": "How to Convert Multiple Images to PDF",
     "category": "Documents",
@@ -111,7 +111,7 @@
   },
   {
     "slug": "how-to-convert-png-to-pdf",
-    "title": "How to Convert PNG to PDF Online — Step-by-Step Guide | SudoGrep",
+    "title": "How to Convert PNG to PDF Online (Step-by-Step) | SudoGrep",
     "description": "Learn how to convert PNG images to PDF documents online in your browser. Covers transparency handling, page size selection, and multi-image workflows.",
     "h1": "How to Convert PNG to PDF",
     "category": "Documents",
@@ -133,7 +133,7 @@
   },
   {
     "slug": "how-to-reduce-jpg-size",
-    "title": "How to Reduce JPG File Size Without Losing Quality | SudoGrep",
+    "title": "How to Reduce JPG File Size Without Quality Loss | SudoGrep",
     "description": "Learn how to reduce and compress JPG and JPEG image file sizes without losing visual quality. Explains pixel ratios, canvas downsampling, and EXIF stripping.",
     "h1": "How to Reduce JPG File Size Without Quality Loss",
     "category": "Optimization",
@@ -156,7 +156,7 @@
   {
     "slug": "jpg-vs-png-vs-webp",
     "title": "JPG vs PNG vs WebP: Choosing Web Image Formats | SudoGrep",
-    "description": "Read a direct comparison of JPG, PNG, and WebP image formats. Learn which formats support transparency, provide the best compression, and load faster on the web.",
+    "description": "Compare JPG, PNG, and WebP image formats: which support transparency, which compress best, and which load fastest on the web.",
     "h1": "JPG vs PNG vs WebP: Which Image Format to Use?",
     "category": "Image Formats",
     "read_time": "6 min read",
@@ -166,7 +166,7 @@
   },
   {
     "slug": "how-to-resize-image-for-online-forms",
-    "title": "How to Resize an Image for Online Forms — Step-by-Step | SudoGrep",
+    "title": "How to Resize an Image for Online Forms | SudoGrep",
     "description": "A step-by-step guide to crop, scale, and resize photographs and signatures to fit online application forms and passport requirements.",
     "h1": "How to Resize an Image for Online Forms",
     "category": "Tutorial",
@@ -174,5 +174,38 @@
     "date_published": "2026-08-13",
     "date_modified": "2026-09-03",
     "path_prefix": "guides"
+  },
+  {
+    "slug": "dpdp-rules-compliance-checklist-for-apps",
+    "title": "DPDP Rules Checklist for Apps: Before May 2027 | SudoGrep",
+    "description": "India's DPDP Rules apply from 13 May 2027. A practical engineering checklist for apps and SaaS: consent, security, 72-hour breach reporting, and retention.",
+    "h1": "DPDP Rules 2025: A Compliance Checklist for App and Product Teams Before May 2027",
+    "category": "Privacy & Compliance",
+    "read_time": "8 min read",
+    "date_published": "2026-12-02",
+    "date_modified": "2026-12-02",
+    "path_prefix": "insights"
+  },
+  {
+    "slug": "android-developer-verification-2027",
+    "title": "Android Developer Verification: Prepare for 2027 | SudoGrep",
+    "description": "Android now requires verified developers for apps on certified devices, even outside Google Play. Timeline, distribution options, and a 2027 checklist.",
+    "h1": "Android Developer Verification: What App Developers Must Do Before the 2027 Global Rollout",
+    "category": "Mobile Development",
+    "read_time": "6 min read",
+    "date_published": "2026-12-02",
+    "date_modified": "2026-12-02",
+    "path_prefix": "insights"
+  },
+  {
+    "slug": "flutter-material-cupertino-decoupling",
+    "title": "Flutter Material & Cupertino Decoupling: How to Migrate",
+    "description": "Flutter's Material and Cupertino libraries now live in the material_ui and cupertino_ui packages. What changed, why, and how to migrate with dart fix.",
+    "h1": "Flutter Material and Cupertino Decoupling: What Changed and How to Migrate Your App",
+    "category": "Flutter",
+    "read_time": "5 min read",
+    "date_published": "2026-12-02",
+    "date_modified": "2026-12-02",
+    "path_prefix": "insights"
   }
 ]

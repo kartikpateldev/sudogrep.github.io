@@ -370,7 +370,7 @@
   },
   "/guides/how-to-compress-image-to-20kb/": {
     "url": "/guides/how-to-compress-image-to-20kb/",
-    "title": "How to Compress an Image to 20KB — Step-by-Step Guide | SudoGrep",
+    "title": "How to Compress an Image to 20KB (Step-by-Step) | SudoGrep",
     "description": "Learn how to compress images to 20KB or less for strict portal upload requirements. Step-by-step guide for digital signatures and small thumbnails.",
     "h1": "How to Compress an Image to 20KB",
     "primary_intent": "learn how to compress image to 20kb for digital signature uploads",
@@ -407,7 +407,7 @@
   },
   "/guides/how-to-compress-image-to-100kb/": {
     "url": "/guides/how-to-compress-image-to-100kb/",
-    "title": "How to Compress an Image to 100KB — Step-by-Step Guide | SudoGrep",
+    "title": "How to Compress an Image to 100KB (Step-by-Step) | SudoGrep",
     "description": "Learn how to compress images to 100KB while maintaining legibility. Practical guide for scanned marksheets, ID cards, and certificate documents.",
     "h1": "How to Compress an Image to 100KB",
     "primary_intent": "learn how to compress scanned documents and images to 100kb",
@@ -444,7 +444,7 @@
   },
   "/guides/how-to-reduce-jpg-size/": {
     "url": "/guides/how-to-reduce-jpg-size/",
-    "title": "How to Reduce JPG File Size Without Losing Quality | SudoGrep",
+    "title": "How to Reduce JPG File Size Without Quality Loss | SudoGrep",
     "description": "Learn how to reduce and compress JPG and JPEG image file sizes without losing visual quality. Explains pixel ratios, canvas downsampling, and EXIF stripping.",
     "h1": "How to Reduce JPG File Size Without Quality Loss",
     "primary_intent": "learn how to reduce jpg file size without visual quality loss",
@@ -555,7 +555,7 @@
   },
   "/guides/how-to-resize-image-for-online-forms/": {
     "url": "/guides/how-to-resize-image-for-online-forms/",
-    "title": "How to Resize an Image for Online Forms — Step-by-Step | SudoGrep",
+    "title": "How to Resize an Image for Online Forms | SudoGrep",
     "description": "A step-by-step guide to crop, scale, and resize photographs and signatures to fit online application forms and passport requirements.",
     "h1": "How to Resize an Image for Online Forms",
     "primary_intent": "learn how to resize photos and signatures for online job/exam application forms",
@@ -592,7 +592,7 @@
   },
   "/guides/how-to-convert-png-to-pdf/": {
     "url": "/guides/how-to-convert-png-to-pdf/",
-    "title": "How to Convert PNG to PDF Online — Step-by-Step Guide | SudoGrep",
+    "title": "How to Convert PNG to PDF Online (Step-by-Step) | SudoGrep",
     "description": "Learn how to convert PNG images to PDF documents online in your browser. Covers transparency handling, page size selection, and multi-image workflows.",
     "h1": "How to Convert PNG to PDF",
     "primary_intent": "learn how to convert png image files into pdf documents",
@@ -629,7 +629,7 @@
   },
   "/guides/how-to-convert-multiple-images-to-pdf/": {
     "url": "/guides/how-to-convert-multiple-images-to-pdf/",
-    "title": "How to Convert Multiple Images to PDF — Complete Guide | SudoGrep",
+    "title": "How to Convert Multiple Images to One PDF | SudoGrep",
     "description": "Learn how to combine multiple photos and images into a single PDF document online. Covers page ordering, page sizes, orientation, and mixing formats.",
     "h1": "How to Convert Multiple Images to PDF",
     "primary_intent": "learn how to combine multiple images into a single pdf file",
@@ -667,7 +667,7 @@
   "/guides/jpg-vs-png-vs-webp/": {
     "url": "/guides/jpg-vs-png-vs-webp/",
     "title": "JPG vs PNG vs WebP: Choosing Web Image Formats | SudoGrep",
-    "description": "Read a direct comparison of JPG, PNG, and WebP image formats. Learn which formats support transparency, provide the best compression, and load faster on the web.",
+    "description": "Compare JPG, PNG, and WebP image formats: which support transparency, which compress best, and which load fastest on the web.",
     "h1": "JPG vs PNG vs WebP: Which Image Format to Use?",
     "primary_intent": "compare jpg png webp image formats for web development",
     "primary_topic": "Image Format Comparison",
@@ -703,7 +703,7 @@
   },
   "/guides/best-free-image-compression-tools/": {
     "url": "/guides/best-free-image-compression-tools/",
-    "title": "Best Free Image Compression Tools (Offline & Online) | SudoGrep",
+    "title": "Best Free Image Compression Tools (Offline & Online)",
     "description": "Compare the best free image compression tools. Find privacy-first client-side compressors, traditional cloud optimizers, and dev command-line tools.",
     "h1": "Best Free Image Compression Tools",
     "primary_intent": "find best free image compression tools online and offline",
@@ -814,7 +814,7 @@
   },
   "/insights/ai-agents-2026/": {
     "url": "/insights/ai-agents-2026/",
-    "title": "AI Agents in 2026: How They Work and What They Can Do | SudoGrep",
+    "title": "AI Agents in 2026: How They Work & What They Do | SudoGrep",
     "description": "AI agents are moving beyond chatbots. Learn how AI agents use tools, automate tasks, work with software, and what developers should know in 2026.",
     "h1": "AI Agents in 2026: From Chatbots to AI That Actually Gets Things Done",
     "primary_intent": "understand how ai agents work and what they can do in 2026",
@@ -975,8 +975,8 @@
   },
   "/about/": {
     "url": "/about/",
-    "title": "About SudoGrep — Software Studio & Tool Developers",
-    "description": "Learn about SudoGrep's mission: building privacy-first client-side web tools, offline mobile applications, and intelligent custom software.",
+    "title": "About SudoGrep — Technology & Product Studio",
+    "description": "Learn about SudoGrep, an independent technology and product studio building mobile apps, web platforms, AI systems, and privacy-first browser tools.",
     "h1": "About SudoGrep",
     "primary_intent": "company background and engineering philosophy",
     "primary_topic": "SudoGrep Organization",
@@ -1167,7 +1167,7 @@
   },
   "/services/flutter-development/": {
     "url": "/services/flutter-development/",
-    "title": "Flutter Development Services — Cross-Platform Apps | SudoGrep",
+    "title": "Flutter App Development Services | SudoGrep",
     "description": "Build high-performance Flutter mobile and desktop apps with SudoGrep. Native performance, responsive design, state management, and clean code.",
     "h1": "Flutter App Development Services",
     "primary_intent": "hire flutter app development experts",
@@ -1650,5 +1650,111 @@
     "og_description": "Download Zip Connect Plus for Android. Connect numbered nodes in sequence, conquer daily logic puzzles, and enjoy relaxing brain challenges offline.",
     "og_image": "https://sudogrep.in/assets/apps/zip-connect-plus/icon.webp",
     "schema_type": "SoftwareApplication"
+  },
+  "/insights/dpdp-rules-compliance-checklist-for-apps/": {
+    "url": "/insights/dpdp-rules-compliance-checklist-for-apps/",
+    "title": "DPDP Rules Checklist for Apps: Before May 2027 | SudoGrep",
+    "description": "India's DPDP Rules apply from 13 May 2027. A practical engineering checklist for apps and SaaS: consent, security, 72-hour breach reporting, and retention.",
+    "h1": "DPDP Rules 2025: A Compliance Checklist for App and Product Teams Before May 2027",
+    "primary_intent": "understand what india's dpdp rules require from apps and saas products before may 2027",
+    "primary_topic": "DPDP Act Compliance for Apps",
+    "secondary_topics": [
+      "DPDP Rules 2025 timeline",
+      "consent management",
+      "data breach reporting India"
+    ],
+    "primary_keywords": [
+      "dpdp rules compliance checklist"
+    ],
+    "secondary_keywords": [
+      "dpdp act for apps",
+      "dpdp rules 2025 deadline",
+      "dpdp consent manager registration",
+      "dpdp 72 hour breach reporting"
+    ],
+    "related_tools": [
+      "/tools/"
+    ],
+    "related_guides": [],
+    "recommended_internal_links": [
+      "/services/mobile-app-development/",
+      "/insights/browser-based-tools-private-no-upload/",
+      "/contact/"
+    ],
+    "canonical": "https://sudogrep.in/insights/dpdp-rules-compliance-checklist-for-apps/",
+    "og_title": "DPDP Rules Checklist for Apps: Before May 2027 | SudoGrep",
+    "og_description": "India's DPDP Rules apply from 13 May 2027. A practical engineering checklist for apps and SaaS: consent, security, 72-hour breach reporting, and retention.",
+    "og_image": "https://sudogrep.in/assets/logo_square.png",
+    "schema_type": "BlogPosting"
+  },
+  "/insights/android-developer-verification-2027/": {
+    "url": "/insights/android-developer-verification-2027/",
+    "title": "Android Developer Verification: Prepare for 2027 | SudoGrep",
+    "description": "Android now requires verified developers for apps on certified devices, even outside Google Play. Timeline, distribution options, and a 2027 checklist.",
+    "h1": "Android Developer Verification: What App Developers Must Do Before the 2027 Global Rollout",
+    "primary_intent": "understand android developer verification requirements and prepare apps for the 2027 global rollout",
+    "primary_topic": "Android Developer Verification",
+    "secondary_topics": [
+      "Android Developer Console",
+      "sideloading changes",
+      "package name registration"
+    ],
+    "primary_keywords": [
+      "android developer verification"
+    ],
+    "secondary_keywords": [
+      "android developer console",
+      "android sideloading verification 2027",
+      "register package name signing key"
+    ],
+    "related_tools": [
+      "/tools/"
+    ],
+    "related_guides": [],
+    "recommended_internal_links": [
+      "/services/mobile-app-development/",
+      "/apps/",
+      "/insights/dpdp-rules-compliance-checklist-for-apps/"
+    ],
+    "canonical": "https://sudogrep.in/insights/android-developer-verification-2027/",
+    "og_title": "Android Developer Verification: Prepare for 2027 | SudoGrep",
+    "og_description": "Android now requires verified developers for apps on certified devices, even outside Google Play. Timeline, distribution options, and a 2027 checklist.",
+    "og_image": "https://sudogrep.in/assets/logo_square.png",
+    "schema_type": "BlogPosting"
+  },
+  "/insights/flutter-material-cupertino-decoupling/": {
+    "url": "/insights/flutter-material-cupertino-decoupling/",
+    "title": "Flutter Material & Cupertino Decoupling: How to Migrate",
+    "description": "Flutter's Material and Cupertino libraries now live in the material_ui and cupertino_ui packages. What changed, why, and how to migrate with dart fix.",
+    "h1": "Flutter Material and Cupertino Decoupling: What Changed and How to Migrate Your App",
+    "primary_intent": "learn what flutter's material and cupertino decoupling means and how to migrate an app",
+    "primary_topic": "Flutter Material and Cupertino Decoupling",
+    "secondary_topics": [
+      "material_ui package",
+      "cupertino_ui package",
+      "Flutter migration"
+    ],
+    "primary_keywords": [
+      "flutter material cupertino decoupling"
+    ],
+    "secondary_keywords": [
+      "material_ui package",
+      "cupertino_ui flutter",
+      "migrate flutter material_ui"
+    ],
+    "related_tools": [
+      "/tools/"
+    ],
+    "related_guides": [],
+    "recommended_internal_links": [
+      "/services/flutter-development/",
+      "/insights/flutter-app-development-trends-2026/",
+      "/insights/android-developer-verification-2027/"
+    ],
+    "canonical": "https://sudogrep.in/insights/flutter-material-cupertino-decoupling/",
+    "og_title": "Flutter Material & Cupertino Decoupling: How to Migrate",
+    "og_description": "Flutter's Material and Cupertino libraries now live in the material_ui and cupertino_ui packages. What changed, why, and how to migrate with dart fix.",
+    "og_image": "https://sudogrep.in/assets/logo_square.png",
+    "schema_type": "BlogPosting"
   }
 }
