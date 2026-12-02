@@ -1,0 +1,126 @@
+          <p>For most of Android's history, anyone could build an APK and share it with the world without telling Google who they were. That is changing. Android now requires apps installed on certified Android devices to be registered by verified developers — and the requirement applies <strong>regardless of where the app is downloaded from</strong>, not only Google Play.</p>
+
+          <p>The first enforcement phase began on <strong>30 September 2026</strong> in Brazil, Indonesia, Singapore, and Thailand. Google has said it will expand these protections <strong>globally for all apps on certified Android devices in 2027</strong>. If you build Android apps for users in India or anywhere else, now is the time to prepare.</p>
+
+          <h2>What Is Android Developer Verification?</h2>
+          <p>Developer verification links real-world individuals and organisations to the Android apps they publish. Google's stated goal is to deter anonymous bad actors who repeatedly spread malware, and to make it easier to hold developers of harmful apps accountable.</p>
+          <p>Verification has two parts:</p>
+          <ol>
+            <li><strong>Identity verification</strong> — confirming who you are as an individual or an organisation, with supporting documentation.</li>
+            <li><strong>Package name registration</strong> — proving you own your apps by linking each package name to your signing key, using an APK signed with your private key.</li>
+          </ol>
+
+          <h2>Who Needs to Do What</h2>
+          <p>Your path depends on where you distribute your app:</p>
+          <ul>
+            <li><strong>Only on Google Play:</strong> You are registered automatically through your existing Play Console account, where you complete the verification requirements.</li>
+            <li><strong>Both on and off Google Play:</strong> Use your Play Console account, which includes functionality to register apps and signing keys you distribute outside Play.</li>
+            <li><strong>Only outside Google Play</strong> (your own website, enterprise distribution, alternative stores): Create an account in the new <strong>Android Developer Console</strong>, then verify your identity and register your package names.</li>
+          </ul>
+          <p>Organisations must also provide their website, which needs to be verified through Google Search Console — one more reason to keep your company website properly set up.</p>
+
+          <h2>Three Ways to Distribute Under the New Rules</h2>
+          <div class="table-responsive" style="overflow-x: auto; margin: 1.5rem 0;">
+            <table style="width: 100%; border-collapse: collapse;">
+              <thead>
+                <tr>
+                  <th style="text-align: left; padding: 0.5rem; border-bottom: 1px solid var(--border-color);">Option</th>
+                  <th style="text-align: left; padding: 0.5rem; border-bottom: 1px solid var(--border-color);">Best for</th>
+                  <th style="text-align: left; padding: 0.5rem; border-bottom: 1px solid var(--border-color);">Identity verification</th>
+                  <th style="text-align: left; padding: 0.5rem; border-bottom: 1px solid var(--border-color);">User experience</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td style="padding: 0.5rem; border-bottom: 1px solid var(--border-color);">Full distribution</td>
+                  <td style="padding: 0.5rem; border-bottom: 1px solid var(--border-color);">Businesses and professional developers</td>
+                  <td style="padding: 0.5rem; border-bottom: 1px solid var(--border-color);">Required</td>
+                  <td style="padding: 0.5rem; border-bottom: 1px solid var(--border-color);">Unchanged — install from any store or channel</td>
+                </tr>
+                <tr>
+                  <td style="padding: 0.5rem; border-bottom: 1px solid var(--border-color);">Limited distribution</td>
+                  <td style="padding: 0.5rem; border-bottom: 1px solid var(--border-color);">Students, hobbyists, personal projects</td>
+                  <td style="padding: 0.5rem; border-bottom: 1px solid var(--border-color);">Not required</td>
+                  <td style="padding: 0.5rem; border-bottom: 1px solid var(--border-color);">Up to 50 devices; users accept an invitation from a developer they know</td>
+                </tr>
+                <tr>
+                  <td style="padding: 0.5rem; border-bottom: 1px solid var(--border-color);">Unregistered sideloading</td>
+                  <td style="padding: 0.5rem; border-bottom: 1px solid var(--border-color);">Unverified developers</td>
+                  <td style="padding: 0.5rem; border-bottom: 1px solid var(--border-color);">Not required</td>
+                  <td style="padding: 0.5rem; border-bottom: 1px solid var(--border-color);">Users go through an "advanced flow" with extra safeguards, or install via ADB</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <p>Sideloading does not disappear. But for any app you want ordinary users to install smoothly, full verification is the practical requirement.</p>
+
+          <h2>The Rollout Timeline</h2>
+          <ul>
+            <li><strong>June–August 2026</strong> — System services, the Developer ID Status API, the Android Developer Console API, limited distribution accounts, and the advanced sideloading flow rolled out.</li>
+            <li><strong>30 September 2026</strong> — Enforcement began for users in Brazil, Indonesia, Singapore, and Thailand, with installs verified from Google Play and partner stores including HONOR App Market, OPPO App Market, Samsung Galaxy Store, Transsion's Palm Store, vivo V-Appstore, and Xiaomi GetApps.</li>
+            <li><strong>2027 and beyond</strong> — Global rollout for all apps on certified Android devices, with verification expanding to all third-party Android app stores.</li>
+          </ul>
+
+          <h2>What This Means for Businesses in India</h2>
+          <p>India is one of the world's largest Android markets, and many Indian businesses distribute apps outside Google Play: field-force apps shared as APKs, internal enterprise tools, white-labelled apps for clients, and apps on OEM stores. All of these will be affected when enforcement goes global.</p>
+          <p>The most common risks we see are operational rather than technical:</p>
+          <ul>
+            <li><strong>Lost signing keys.</strong> Package registration requires proving ownership with your private signing key. If an agency or former employee holds it, recovering it can take time.</li>
+            <li><strong>Apps published under the wrong account.</strong> Client apps sometimes live in a freelancer's or agency's developer account. Verification ties the app to that identity.</li>
+            <li><strong>Unverified business details.</strong> Organisation verification needs accurate legal details and a verified website.</li>
+          </ul>
+
+          <h2>A Preparation Checklist</h2>
+          <ol>
+            <li><strong>Inventory every Android app</strong> your business publishes, including internal and sideloaded ones.</li>
+            <li><strong>Locate and secure the signing keys</strong> for each package name. Store them in a managed secrets vault, not a laptop.</li>
+            <li><strong>Confirm account ownership.</strong> Each app should sit in a developer account owned by the business that owns the app.</li>
+            <li><strong>Choose the right console.</strong> Play Console if you publish on Google Play; Android Developer Console if you distribute only elsewhere.</li>
+            <li><strong>Verify your organisation's website</strong> in Google Search Console ahead of time.</li>
+            <li><strong>Complete identity verification and package registration</strong> well before global enforcement, so updates and new installs are never blocked.</li>
+          </ol>
+
+          <h2>The Bigger Picture</h2>
+          <p>Combined with Play's target API level requirements and Apple's equivalent SDK deadlines, developer verification is part of a clear trend: mobile platforms are raising the baseline for accountability and security. For teams that already follow good release hygiene — secured keys, clean account ownership, documented builds — the change is mostly paperwork. For everyone else, it is a useful prompt to put the basics in order before 2027.</p>
+
+          <section class="article-faq">
+            <h2>Frequently Asked Questions</h2>
+
+            <div class="article-faq-item">
+              <div class="article-faq-q">Does Android developer verification apply to apps outside Google Play?</div>
+              <div class="article-faq-a">Yes. The requirement applies to apps installed on certified Android devices regardless of download source. Developers who distribute only outside Google Play register through the Android Developer Console.</div>
+            </div>
+
+            <div class="article-faq-item">
+              <div class="article-faq-q">When does verification become mandatory in India?</div>
+              <div class="article-faq-a">Enforcement started on 30 September 2026 in Brazil, Indonesia, Singapore, and Thailand. Google has announced a global rollout for all apps on certified Android devices in 2027; watch Google's official developer verification guide for exact dates.</div>
+            </div>
+
+            <div class="article-faq-item">
+              <div class="article-faq-q">Can users still sideload unverified apps?</div>
+              <div class="article-faq-a">Yes. Unregistered apps can still be installed through an advanced flow with extra safeguards, or with Android Debug Bridge (ADB). Students and hobbyists can also use limited distribution to share apps with up to 50 devices without identity verification.</div>
+            </div>
+
+            <div class="article-faq-item">
+              <div class="article-faq-q">I already publish on Google Play. Do I need to do anything?</div>
+              <div class="article-faq-a">Play developers are registered automatically, but you should check your Play Console for any verification steps, and register signing keys for any versions of your app distributed outside Play.</div>
+            </div>
+          </section>
+
+          <section class="article-sources" style="margin-top: 2.5rem;">
+            <h2>Sources</h2>
+            <ul>
+              <li><a href="https://developer.android.com/developer-verification/guides" rel="noopener" target="_blank">Android Developers — Android developer verification guide</a></li>
+              <li><a href="https://android-developers.googleblog.com/2026/06/android-developer-verification.html" rel="noopener" target="_blank">Android Developers Blog — Android developer verification (June 2026)</a></li>
+            </ul>
+          </section>
+
+          <!-- RELATED TOOLS AND GUIDES -->
+          <section class="related-resources" style="margin-top: 2.5rem; padding-top: 1.5rem; border-top: 1px solid var(--border-color);">
+            <h3>Related Services & Insights</h3>
+            <ul>
+                <li><a href="/services/mobile-app-development/">Mobile App Development</a> — Android and iOS apps built and published by SudoGrep.</li>
+                <li><a href="/apps/">SudoGrep Apps</a> — Explore the apps we have shipped to Google Play.</li>
+                <li><a href="/insights/dpdp-rules-compliance-checklist-for-apps/">DPDP Rules Checklist for Apps</a> — India's data protection deadlines for product teams.</li>
+            </ul>
+          </section>
