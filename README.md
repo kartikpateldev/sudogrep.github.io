@@ -59,3 +59,8 @@ To run search performance analysis:
 ```bash
 python3 scripts/search-performance-audit.py
 ```
+### 5. Google Search Console Report
+Pull Search Console data via the official API and generate a private analysis report (`.gsc-data/report.md`, git-ignored). Setup steps are in [docs/search-console-setup.md](docs/search-console-setup.md).
+```bash
+.venv/bin/python scripts/gsc_sync.py
+```

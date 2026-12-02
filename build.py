@@ -40,11 +40,8 @@ FEATURED_PRODUCT_SLUGS = (
     "savi",
     "vape-quit",
 )
-FEATURED_INSIGHT_SLUGS = (
-    "flutter-app-development-trends-2026",
-    "how-ai-agents-are-changing-software-development",
-    "browser-based-tools-private-no-upload",
-)
+# Homepage insights: pin slugs here to curate; empty = show the 3 most recent by date_published.
+FEATURED_INSIGHT_SLUGS = ()
 VALID_APP_STATUSES = ("Published", "In Development", "Experimental", "Archived")
 APP_STATUS_ALIASES = {
     "live": "Published",
@@ -537,6 +534,8 @@ def build_site():
 
     # Select curated studio insights (with date-sorted fallback)
     sorted_insights = sorted(insights, key=lambda x: x.get("date_published", ""), reverse=True)
+    # Homepage fallback only features studio insights, never how-to guides
+    sorted_studio_insights = [p for p in sorted_insights if p.get("path_prefix", "blog") == "insights"]
     featured_insights = [
         insights_by_slug[slug]
         for slug in FEATURED_INSIGHT_SLUGS
@@ -544,7 +543,7 @@ def build_site():
     ]
     if len(featured_insights) < 3:
         existing_slugs = {post["slug"] for post in featured_insights}
-        for post in sorted_insights:
+        for post in sorted_studio_insights:
             if post["slug"] not in existing_slugs:
                 featured_insights.append(post)
                 existing_slugs.add(post["slug"])

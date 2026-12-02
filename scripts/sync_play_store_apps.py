@@ -148,7 +148,10 @@ PRESERVED_APP_CONFIGS = {
 }
 
 
-def download_and_save_image(url, save_path, size=None):
+SCREENSHOT_MAX_WIDTH = 480  # cards render at 220px wide; 480px covers 2x displays
+
+
+def download_and_save_image(url, save_path, size=None, max_width=None, quality=95):
     if not url:
         return False
     try:
@@ -163,7 +166,10 @@ def download_and_save_image(url, save_path, size=None):
             img = img.convert('RGB')
         if size:
             img = img.resize(size, Image.Resampling.LANCZOS)
-        img.save(save_path, 'WEBP', quality=95, optimize=True)
+        elif max_width and img.width > max_width:
+            new_height = round(img.height * max_width / img.width)
+            img = img.resize((max_width, new_height), Image.Resampling.LANCZOS)
+        img.save(save_path, 'WEBP', quality=quality, optimize=True)
         return True
     except Exception as e:
         print(f"  Warning: Failed to download image from {url}: {e}", file=sys.stderr)
@@ -272,9 +278,9 @@ def sync_play_store(dev_id="7135905913091619860", apps_json_path="data/apps.json
             shot_path = os.path.join(screenshots_dir, f"screen_{idx + 1}.webp")
             print(f"  Downloading screenshot {idx + 1}/{min(len(screenshots_urls), 6)}...")
             shot_download_url = shot_url + "=s0" if "=s" not in shot_url else shot_url
-            if download_and_save_image(shot_download_url, shot_path):
+            if download_and_save_image(shot_download_url, shot_path, max_width=SCREENSHOT_MAX_WIDTH, quality=82):
                 saved_screenshots.append(f"assets/apps/{slug}/screenshots/screen_{idx + 1}.webp")
-            elif download_and_save_image(shot_url, shot_path):
+            elif download_and_save_image(shot_url, shot_path, max_width=SCREENSHOT_MAX_WIDTH, quality=82):
                 saved_screenshots.append(f"assets/apps/{slug}/screenshots/screen_{idx + 1}.webp")
 
         # Determine features
